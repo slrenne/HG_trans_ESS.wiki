@@ -34,13 +34,14 @@ Raw data files extracted by each publication will be stored in data/raw_data/.
 The merged dataset with our cases with those selected from the literature will be stored in data/merged_data. 
 
 ### Analysis
-Each variable will 
-The file analysis/02_visualization.Rmd contains code for some preliminary visualizations.
+**Priors**
+The prior distributions for the variables will be chosen following the maximum entropy distribution: variables with real values and finite variance will be modeled with a Gaussian distribution, binary events with fixed probability will be modeled with Binomial distribution, multivariate events Dirichlet distribution, non-negative real variables with a mean will be modeled with exponential distribution, real value within an interval with a uniform distribution, low rate events will be modeled with gamma distributions. Further distribution will be motivated if necessary. Prior Regularization will be performed with prior predictive simulation. 
+Distributions and plots of prior predictive simulations will be stored in analysis/priors/.
 
-In analysis/04_inference.Rmd re running simple inferential statistics.
+**Models**
+Directed acyclic graphs (DAGs) will be designed. Implied conditional independencies will be calculated. Each variable will be modeled in the whole dataset and in the different translocation categories. Relevance of common prognosticators will be considered. GLM on survival status and survival analysis exponential models will be performed. When more than one plausible model will be used, in the context of model comparison, cross validation criteria and widely applicable information criteria will be analyzed. 
+DAGs and models will be stored in analysis/priors/.
 
-The code for the model we use to analyse the combined data set is in analysis/05_mixedmodel.Rmd.
-
-
+## _Reference_ 
 [1] Renne SL, Collini P, Dagrada GP, Gronchi A, Radaelli S, Sanfilippo R, Lorusso D, Raspagliesi F, Paolini B. BCOR rearranged endometrial stromal sarcoma (ESS). A clinicopathological study of four cases. Virchows Archiv, 473, 2018 p. S35, ISSN: 0945-6317
 
